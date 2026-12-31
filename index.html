@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToDo & 勉強タイマー</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="page-header">
+    <img src="image/notebook.svg" alt="" class="header-icon">
+    <h1>ToDo & 勉強タイマー</h1>
+  </header>
+
+  <main>
+    <section class="timer-section">
+      <h2>勉強タイマー</h2>
+
+      <div class="selected-task" id="selected-task">
+        選択中のToDo：なし（通常タイマー）
+      </div>
+
+      <div class="timer-display" id="timer-display"
+           role="timer" aria-live="off">00:25:00</div>
+
+      <div class="timer-settings">
+        <p>時間を設定</p>
+        <div class="wheel-controls">
+          <div class="wheel-column">
+            <span>時間</span>
+            <div class="wheel" id="hours-wheel"
+                 tabindex="0" aria-label="時間を選択"></div>
+          </div>
+          <div class="wheel-column">
+            <span>分</span>
+            <div class="wheel" id="minutes-wheel"
+                 tabindex="0" aria-label="分を選択"></div>
+          </div>
+          <div class="wheel-column">
+            <span>秒</span>
+            <div class="wheel" id="seconds-wheel"
+                 tabindex="0" aria-label="秒を選択"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timer-buttons">
+        <button type="button" id="timer-start">スタート</button>
+        <button type="button" id="timer-pause" disabled>一時停止</button>
+        <button type="button" id="timer-reset">リセット</button>
+      </div>
+
+      <p class="timer-status" id="timer-status" aria-live="polite"></p>
+    </section>
+
+    <section class="todo-section">
+      <h2>ToDoリスト</h2>
+
+      <form id="todo-form">
+        <input
+          type="text"
+          id="todo-input"
+          placeholder="やることを入力してください"
+          maxlength="120"
+          autocomplete="off"
+          required
+        >
+        <button type="submit">追加</button>
+      </form>
+
+      <p class="todo-help">
+        時間を設定して「選択」を押すと、上のタイマーに反映されます。
+      </p>
+
+      <ul id="todo-list"></ul>
+      <p id="empty-message">ToDoはまだありません。</p>
+    </section>
+  </main>
+
+  <div class="confirm-overlay" id="confirm-overlay" hidden>
+    <div class="confirm-dialog" role="dialog"
+         aria-modal="true" aria-labelledby="confirm-title">
+      <h2 id="confirm-title">タイマー終了</h2>
+      <p>このToDoを削除しますか？</p>
+      <div class="confirm-buttons">
+        <button type="button" id="confirm-yes">YES</button>
+        <button type="button" id="confirm-no">NO</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>ToDo & 勉強タイマー</p>
+  </footer>
+</body>
+</html>
